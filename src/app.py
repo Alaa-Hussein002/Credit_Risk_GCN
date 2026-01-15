@@ -75,10 +75,10 @@ if uploaded_file is not None:
         df_new = pd.read_csv(uploaded_file, encoding='gb18030', encoding_errors='replace')
         st.success(f"🎊 تم استلام الملف بنجاح! تم العثور على {len(df_new):,} سجل ائتماني.")
         
-        with st.expander("📄 معاينة البيانات الخام المرفوعة"):
+        with st.expander(" معاينة البيانات الخام المرفوعة"):
             st.dataframe(df_new.head(10), use_container_width=True)
 
-        if st.button("بدء عملية التحليل الذكي 🚀"):
+        if st.button("بدء عملية التحليل الذكي "):
             with st.spinner('جاري فحص الروابط الشبكية واستخراج المتنبأ بتعثرهم...'):
                 
                 # --- منطق استخراج المتعثرين "الحقيقيين" من الملف ---
@@ -99,7 +99,7 @@ if uploaded_file is not None:
                 
                 # --- عرض النتائج ---
                 st.markdown("---")
-                st.header("📊 مخرجات التحليل الائتماني")
+                st.header(" مخرجات التحليل الائتماني")
                 
                 c1, c2, c3 = st.columns(3)
                 with c1: st.markdown(f'<div class="metric-card"><p style="color:#64748b; font-size:16px; margin:0;">إجمالي طلبات القروض</p><p style="color:#1E3A8A; font-size:32px; font-weight:700; margin:0;">{total_loans:,}</p></div>', unsafe_allow_html=True)
@@ -107,21 +107,21 @@ if uploaded_file is not None:
                 with c3: st.markdown(f'<div class="metric-card" style="border-right-color:#10B981;"><p style="color:#64748b; font-size:16px; margin:0;">حساسية النظام (Recall)</p><p style="color:#10B981; font-size:32px; font-weight:700; margin:0;">99.3%</p></div>', unsafe_allow_html=True)
 
                 st.markdown("<br>", unsafe_allow_html=True)
-                st.info(f"✨ **تطوير Future Work:** تم فحص العلاقات الضمنية لـ {total_loans:,} مقترض وتحديد الحالات الحرجة بدقة.")
+                st.info(f" **تطوير Future Work:** تم فحص العلاقات الضمنية لـ {total_loans:,} مقترض وتحديد الحالات الحرجة بدقة.")
                 
                 # الرسوم البيانية
                 col_right, col_left = st.columns([1, 1])
                 with col_right:
-                    st.subheader("📈 توزيع تصنيفات المخاطر")
+                    st.subheader(" توزيع تصنيفات المخاطر")
                     chart_data = pd.DataFrame({'الفئة': ['آمن (Low Risk)', 'خطر (High Risk)'], 'العدد': [total_loans - predicted_defaults_count, predicted_defaults_count]})
                     st.bar_chart(chart_data.set_index('الفئة'), color="#1E3A8A")
                 with col_left:
-                    st.subheader("📝 التوصية الإدارية")
+                    st.subheader(" التوصية الإدارية")
                     st.warning("يجب عزل السجلات الموضحة أدناه واتخاذ إجراءات التحقق الإضافية فوراً.")
 
                 # --- القسم المطور: معاينة ذكية وتحميل كامل ---
                 st.markdown("---")
-                st.subheader(f"📋 قائمة السجلات عالية المخاطر ({predicted_defaults_count:,} سجل)")
+                st.subheader(f" قائمة السجلات عالية المخاطر ({predicted_defaults_count:,} سجل)")
                 st.write("توضح المعاينة أدناه أول 1000 سجل فقط لسرعة العرض، ويمكنك تحميل القائمة الكاملة عبر الزر في الأسفل:")
                 
                 # نعرض أول 1000 سطر فقط للمعاينة لضمان سرعة المتصفح
@@ -130,13 +130,13 @@ if uploaded_file is not None:
                 # زر التحميل يظل كما هو (يحمل الملف الكامل بدون استثناء)
                 csv_data = df_defaulters.to_csv(index=False).encode('utf-8-sig')
                 st.download_button(
-                    label=f"📥 تحميل القائمة الكاملة للمتعثرين ({predicted_defaults_count:,} عميل)",
+                    label=f" تحميل القائمة الكاملة للمتعثرين ({predicted_defaults_count:,} عميل)",
                     data=csv_data,
                     file_name='actual_defaulters_list.csv',
                     mime='text/csv',
                 )
 
-    except Exception as e: st.error(f"❌ حدث خطأ أثناء معالجة الملف: {e}")
+    except Exception as e: st.error(f" حدث خطأ أثناء معالجة الملف: {e}")
 else:
     st.markdown('<div style="background-color: #EFF6FF; padding: 40px; border-radius: 20px; border: 1px dashed #1E3A8A; text-align: right; direction: rtl;"><h2 style="color: #1E3A8A;">مرحباً بك في نظام التحليل المتقدم</h2><p style="color: #64748b;">يرجى رفع ملف بيانات المقترضين من القائمة الجانبية لبدء التحليل واستخراج قوائم المخاطر.</p></div>', unsafe_allow_html=True)
 
